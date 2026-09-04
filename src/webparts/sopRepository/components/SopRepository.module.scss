@@ -1,16 +1,90 @@
 .container {
-  padding: 16px 20px;
+  padding: 20px 24px 32px;
   font-family: "Segoe UI", "Segoe UI Web (West European)", sans-serif;
+  max-width: 1400px;
+  margin: 0 auto;
 }
 
 .header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   color: #201f1e;
   margin-bottom: 4px;
 }
 
+.headerIcon {
+  font-size: 24px;
+  color: #0078d4;
+}
+
+.headerDivider {
+  margin: 12px 0 20px;
+}
+
+.layout {
+  align-items: flex-start;
+  // flex-wrap (not a media query) is what actually makes this responsive:
+  // media queries only react to the browser's viewport width, but this web
+  // part can be placed in a narrow SharePoint page column/zone while the
+  // viewport itself stays wide — in that case a media query never fires and
+  // the fixed-width sidebar + flex:1 content get squeezed into whatever
+  // sliver of the zone is left. Wrapping based on each column's own
+  // flex-basis/min-width reacts to the container's real width instead.
+  flex-wrap: wrap;
+}
+
+.sidebar {
+  flex: 1 1 280px;
+  max-width: 280px;
+  min-width: 240px;
+  position: sticky;
+  top: 12px;
+  background: #faf9f8;
+  border: 1px solid #edebe9;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.filterGroup {
+  padding-top: 4px;
+}
+
+.filterDivider {
+  margin: 4px 0;
+}
+
+.content {
+  flex: 3 1 320px;
+  min-width: 280px;
+  padding-top: 2px;
+}
+
+// Narrow zones (e.g. a web part placed in a narrow SharePoint page column)
+// wrap the sidebar onto its own row via flex-wrap above; when that happens,
+// let it use the full row width instead of staying pinned to 280px, and
+// drop the sticky positioning since "sticky within a narrow column above
+// the content" isn't useful once they're stacked.
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .layout {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    max-width: 100%;
+    flex: 1 1 auto;
+    position: static;
+  }
+}
+
 .search {
-  margin-bottom: 16px;
-  max-width: 400px;
+  max-width: 100%;
 }
 
 .sectionHeader {
@@ -22,7 +96,14 @@
 }
 
 .gapHeader {
-  color: #d83b01;
+  color: #8a6d00;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gapHeaderIcon {
+  font-size: 16px;
 }
 
 .separator {
@@ -33,4 +114,12 @@
   color: #797775;
   font-style: italic;
   padding: 8px 0;
+}
+
+.clearFiltersBtn {
+  align-self: flex-start;
+  color: #0078d4;
+  font-weight: 600;
+  padding: 0;
+  margin-top: -4px;
 }

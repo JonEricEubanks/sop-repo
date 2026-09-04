@@ -1,6 +1,6 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
-  "id": "c3d4e5f6-a7b8-9012-cdef-012345678902",
+  "id": "686b5eaf-a4d8-420d-8cb1-350a94ac9ee0",
   "alias": "SopRepositoryWebPart",
   "componentType": "WebPart",
   "version": "*",
@@ -12,12 +12,12 @@
     {
       "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
       "group": { "default": "Other" },
-      "title": { "default": "SOP Repository" },
-      "description": { "default": "IT SOP & Policy Documentation Repository" },
+      "title": { "default": "Role & Responsibility Documentation" },
+      "description": { "default": "Find SOPs, policies, and job descriptions for your role and department" },
       "officeFabricIconFontName": "Documentation",
       "properties": {
-        "sopSiteUrl": "https://communityessentials.sharepoint.com/sites/SOPProcessManagement",
-        "libraryName": "SOP Process Library",
+        "sopSiteUrl": "",
+        "libraryName": "SOP & Process Library",
         "processListName": "Process",
         "rolesListName": "Roles",
         "showGaps": true,

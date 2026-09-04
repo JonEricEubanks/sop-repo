@@ -6,14 +6,18 @@ declare interface ISopRepositoryWebPartStrings {
   LibraryNameLabel: string;
   ProcessListNameLabel: string;
   RolesListNameLabel: string;
+  AdminListNameLabel: string;
   ShowGapsLabel: string;
   DefaultRoleLabel: string;
   LoadingLabel: string;
   ErrorLabel: string;
   NoRoleDetectedLabel: string;
   SelectRoleLabel: string;
+  SelectDepartmentLabel: string;
+  AllDepartmentsLabel: string;
   DocumentedSectionTitle: string;
   GapsSectionTitle: string;
+  JobDescriptionsSectionTitle: string;
   SearchPlaceholder: string;
   StatusApproved: string;
   StatusDraft: string;
